@@ -39,6 +39,11 @@
 	icon_state = "Sleep"
 	area_flags = VALID_TERRITORY | BLOBS_ALLOWED
 
+/area/crew_quarters/dorms/nsv/command
+	name = "Command Dormitories"
+	icon_state = "Sleep"
+	area_flags = VALID_TERRITORY | BLOBS_ALLOWED
+
 /area/crew_quarters/dorms/nsv/state_room
 	name = "Corporate Stateroom"
 	icon_state = "Sleep"
