@@ -1,4 +1,4 @@
 linux_scripts:
-  PreCompile.sh: tools/tgs4_scripts/PreCompile.sh
+  PreCompile.sh: tools/tgs_scripts/PreCompile.sh
 windows_scripts:
-  PreCompile.bat: tools/tgs4_scripts/PreCompile.bat
+  PreCompile.bat: tools/tgs_scripts/PreCompile.bat
