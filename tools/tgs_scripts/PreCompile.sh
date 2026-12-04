@@ -70,26 +70,11 @@ cd ..
 apt-get install -y build-essential gcc-multilib g++-multilib
 
 # update auxmos
-if [ ! -d "auxmos" ]; then
-	echo "Cloning Auxmos..."
-	# NSV13 - fork
-	git clone https://github.com/covertcorvid/auxmos
-	cd auxmos
-else
-	echo "Fetching Auxmos..."
-	cd auxmos
-	git fetch
-fi
-
-echo "Deploying Auxmos..."
-git checkout "$AUXMOS_VERSION"
-if [ -d "build" ]; then
-	rm -R build
-fi
-# NSV13 - changed to katmos
-~/.cargo/bin/cargo rustc --target=i686-unknown-linux-gnu --release --features "katmos citadel_reactions" -- -C target-cpu=native
-mv -f target/i686-unknown-linux-gnu/release/libauxmos.so "$1/libauxmos.so"
-cd ../../..
+echo " Building patched Auxmos for BYOND 516..."
+cd "$1"
+chmod +x ./tools/auxmos/build_linux.sh
+./tools/auxmos/build_linux.sh
+cd "$original_dir"
 
 # install or update youtube-dl when not present, or if it is present with pip3,
 # which we assume was used to install it
