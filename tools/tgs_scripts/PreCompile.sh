@@ -72,6 +72,7 @@ apt-get install -y build-essential gcc-multilib g++-multilib
 # update auxmos
 echo " Building patched Auxmos for BYOND 516..."
 cd "$1"
+export PATH="/root/.cargo/bin:$PATH"
 chmod +x ./tools/auxmos/build_linux.sh
 ./tools/auxmos/build_linux.sh
 cd "$original_dir"
