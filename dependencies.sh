@@ -22,7 +22,7 @@ export NODE_VERSION_LTS=22.11.0
 export SPACEMAN_DMM_VERSION=suite-1.8
 
 #auxmos version
-export AUXMOS_VERSION=2.5.2-c
+export AUXMOS_VERSION=2.5.2-b
 
 # Python version for mapmerge and other tools
 export PYTHON_VERSION=3.11.2
