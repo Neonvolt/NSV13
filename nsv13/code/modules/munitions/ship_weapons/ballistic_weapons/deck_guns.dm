@@ -843,6 +843,7 @@
 			bound_x = -32
 			bound_y = -32
 
+
 /**
  * Autoloader versions of some of the machinery
  */

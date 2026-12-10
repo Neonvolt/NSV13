@@ -27,7 +27,11 @@ export const DeckGunAutoloader = (props, context) => {
                     <Button
                       content="Pack from loader"
                       icon="box"
+<<<<<<< HEAD
                       disabled={!(value.loaded) || data.loaded === "Nothing"}
+=======
+                      disabled={!(value.loaded)}
+>>>>>>> 8e4c448daeccfa2000a15cca3ed4f445d1e06088
                       onClick={() => act('load_powder', { target: value.id })}
                     />
                     <Button
@@ -52,11 +56,14 @@ export const DeckGunAutoloader = (props, context) => {
           <br />
         </Section>
         <Section title="Turret Ammunition:">
+<<<<<<< HEAD
           <Button content="Feed Shell to Gate"
             icon="upload"
             disabled={data.loaded !== "Nothing"}
             onClick={() => act('pickup_shell')} />
           <br />
+=======
+>>>>>>> 8e4c448daeccfa2000a15cca3ed4f445d1e06088
           <Button content="Feed Shell"
             icon="exclamation-triangle"
             disabled={!data.can_load}

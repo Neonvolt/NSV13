@@ -16,7 +16,11 @@ const getDmPath = async () => {
     // Search in array of paths
     const paths = [
       ...((process.env.DM_EXE && process.env.DM_EXE.split(',')) || []),
+<<<<<<< HEAD
       'F:\\Games\\BYOND\\bin\\dm.exe',
+=======
+      'F:\\Games\\BYOND\\bin.exe',
+>>>>>>> 8e4c448daeccfa2000a15cca3ed4f445d1e06088
     ];
     const isFile = path => {
       try {
