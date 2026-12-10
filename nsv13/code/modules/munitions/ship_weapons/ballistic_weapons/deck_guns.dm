@@ -139,6 +139,7 @@
 		if(state < STATE_FED)
 			feed()
 			chamber()
+		loading = FALSE
 		return TRUE
 	loading = FALSE
 	return FALSE
@@ -241,11 +242,11 @@
 	var/obj/machinery/deck_turret/powder_gate/target = locate(params["target"])
 	switch(action)
 		if("load")
-			if(core.turret.maint_state > MSTATE_CLOSED)//Can't load a shell if we're doing maintenance
-				to_chat(usr, "<span class='notice'>Cannot feed shell while undergoing maintenance!</span>")
-				return
 			if(!core.turret || !core.payload_gate)
 				to_chat(usr, "<span class='warning'>Action error - missing components.</span>")
+				return
+			if(core.turret.maint_state > MSTATE_CLOSED)//Can't load a shell if we're doing maintenance
+				to_chat(usr, "<span class='notice'>Cannot feed shell while undergoing maintenance!</span>")
 				return
 			if(!core.turret.rack_load(core.payload_gate.shell))
 				return
@@ -256,7 +257,7 @@
 				core.turret.maint_req = CLAMP(core.turret.maint_req, 0, 25)
 				new /obj/effect/temp_visual/heal(get_turf(core), "#375637")
 		if("load_powder")
-			if(!core.payload_gate)
+			if(!core.payload_gate || core?.turret?.loading)
 				to_chat(usr, "<span class='warning'>Action error - missing components.</span>")
 				return
 			core.payload_gate.chamber(target)
@@ -270,11 +271,11 @@
 	var/obj/machinery/deck_turret/powder_gate/autoloader/target = locate(params["target"])
 	switch(action)
 		if("load")
-			if(core.turret.maint_state > MSTATE_CLOSED)//Can't load a shell if we're doing maintenance
-				to_chat(usr, "<span class='notice'>Cannot feed shell while undergoing maintenance!</span>")
-				return
 			if(!core.turret || !core.payload_gate)
 				to_chat(usr, "<span class='warning'>Action error - missing components.</span>")
+				return
+			if(core.turret.maint_state > MSTATE_CLOSED)//Can't load a shell if we're doing maintenance
+				to_chat(usr, "<span class='notice'>Cannot feed shell while undergoing maintenance!</span>")
 				return
 			if(!core.turret.rack_load(core.payload_gate.shell))
 				return
@@ -285,15 +286,33 @@
 				core.turret.maint_req = CLAMP(core.turret.maint_req, 0, 25)
 				new /obj/effect/temp_visual/heal(get_turf(core), "#375637")
 		if("load_powder")
-			if(!core.payload_gate)
+			if(!core.payload_gate || core?.turret?.loading)
 				to_chat(usr, "<span class='warning'>Action error - missing components.</span>")
+				return
+			if(core.payload_gate.loading || target.loading)
+				to_chat(usr, "<span class='warning'>Action in progress, please wait.</span>")
+				return
+			if(!core.payload_gate.shell)
+				to_chat(usr, "<span class='warning'>No shell loaded in payload gate!</span>")
 				return
 			core.payload_gate.chamber(target)
 		if("pickup_powder")
-			if(!core.payload_gate)
+			if(!target)
 				to_chat(usr, "<span class='warning'>Action error - missing components.</span>")
 				return
-			target.pickup() // eeeh this doesn't work
+			if(target.panel_open)
+				to_chat(usr, "<span class='notice'>Cannot load powder while powder gate is undergoing maintenance!</span>")
+				return
+			target.pickup() // eeeh this doesn't work... Or does it?
+		if("pickup_shell")
+			var/obj/machinery/deck_turret/payload_gate/autoloader/gate = core.payload_gate
+			if(!core.turret || !istype(gate))
+				to_chat(usr, "<span class='warning'>Action error - missing components.</span>")
+				return
+			if(gate.panel_open)//Can't load a shell if we're doing maintenance
+				to_chat(usr, "<span class='notice'>Cannot load shell while payload gate is undergoing maintenance!</span>")
+				return
+			gate.pickup()
 
 /obj/machinery/deck_turret
 	name = "deck turret machine basetype"
@@ -445,6 +464,7 @@
 	var/ammo_type = /obj/item/powder_bag
 	var/loading = FALSE
 	var/load_delay = 6.4 SECONDS
+	var/pack_sound = 'nsv13/sound/effects/ship/freespace2/m_lock.wav'
 	///Linked core.
 	var/obj/machinery/deck_turret/core/core
 
@@ -468,7 +488,7 @@
  */
 /obj/machinery/deck_turret/powder_gate/proc/pack()
 	set waitfor = FALSE
-	playsound(src.loc, 'nsv13/sound/effects/ship/freespace2/m_lock.wav', 100, 1)
+	playsound(src.loc, pack_sound, 100, 1)
 	icon_state = "[initial(icon_state)]_sealed"
 	sleep(1 SECONDS)
 	icon_state = initial(icon_state)
@@ -823,9 +843,14 @@
 			bound_x = -32
 			bound_y = -32
 
+/**
+ * Autoloader versions of some of the machinery
+ */
+
 /obj/machinery/deck_turret/powder_gate/autoloader
 	name = "powder loading gate mk 2"
 	desc = "One of three gates which pack a shell with powder as they enter the gun core. This one has experimental autloading mechanism known to its low reliability."
+	pack_sound = 'nsv13/sound/effects/ship/autoloader_powder_pack.wav'
 
 /obj/machinery/deck_turret/powder_gate/autoloader/proc/pickup()
 	if(bag)
@@ -849,7 +874,8 @@
 
 	loading = TRUE
 
-	sleep(2 SECONDS)
+	playsound(src.loc, 'nsv13/sound/effects/ship/autoloader_powder_pickup.wav', 100, 1)
+	sleep(3 SECONDS)
 
 	if(QDELETED(src) || QDELETED(target_bag) || target_bag.loc != T || bag)
 		loading = FALSE
@@ -857,8 +883,53 @@
 
 	bag = target_bag
 	bag.forceMove(src)
-//	icon_state = "[initial(icon_state)]_loaded"
-	playsound(src, 'nsv13/sound/effects/ship/mac_load.ogg', 100, 1)
+	icon_state = "[initial(icon_state)]_loaded"
+
+	loading = FALSE
+	return TRUE
+
+
+
+/obj/machinery/deck_turret/payload_gate/autoloader
+	name = "payload loading gate mk 2"
+	desc = "A chamber for loading a gun shell to be packed with gunpowder. This one has an experimental autoloading mechanism of questionable reliability."
+
+/obj/machinery/deck_turret/payload_gate/autoloader/proc/pickup()
+	if(shell)
+		return FALSE
+	if(loading)
+		return FALSE
+
+	var/turf/T = get_step(src, dir)
+	if(!T)
+		return FALSE
+
+	var/list/shells = list()
+	for(var/obj/item/P in T)
+		if(istype(P, ammo_type))
+			shells += P
+
+	if(length(shells) != 1)
+		return FALSE
+
+	var/obj/item/ship_weapon/ammunition/naval_artillery/target_shell = shells[1]
+
+	loading = TRUE
+
+	playsound(src.loc, 'nsv13/sound/effects/ship/autoloader_shell_pickup.wav', 100, 1)
+	sleep(3 SECONDS)
+
+	if(QDELETED(src) || QDELETED(target_shell) || target_shell.loc != T || shell)
+		loading = FALSE
+		return FALSE
+
+	shell = target_shell
+	shell.forceMove(src)
+
+	if(!shell.armed)
+		shell.armed = TRUE
+
+	icon_state = "[initial(icon_state)]_loaded"
 
 	loading = FALSE
 	return TRUE
