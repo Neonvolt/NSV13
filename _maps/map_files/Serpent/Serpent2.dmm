@@ -3827,7 +3827,7 @@
 	req_one_access_txt = "31;69"
 	},
 /turf/open/floor/engine,
-/area/shuttle/turbolift/primary)
+/area/shuttle/turbolift/secondary)
 "uk" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -4940,7 +4940,7 @@
 /area/bridge)
 "yP" = (
 /turf/open/floor/engine,
-/area/shuttle/turbolift/primary)
+/area/shuttle/turbolift/secondary)
 "yQ" = (
 /obj/machinery/atmospherics/pipe/simple/cyan/visible/layer4{
 	dir = 6
@@ -5031,6 +5031,10 @@
 	},
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
+"zi" = (
+/obj/machinery/rnd/production/techfab/department/medical,
+/turf/open/floor/plasteel/white,
+/area/medical/medbay/central)
 "zj" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -6333,7 +6337,7 @@
 /area/engine/atmos)
 "FI" = (
 /turf/closed/wall/r_wall,
-/area/shuttle/turbolift/primary)
+/area/shuttle/turbolift/secondary)
 "FJ" = (
 /obj/machinery/chem_master,
 /turf/open/floor/plasteel/white,
@@ -7962,7 +7966,6 @@
 /turf/open/floor/plasteel/dark/side,
 /area/nsv/engine/dcc)
 "Ny" = (
-/obj/machinery/rnd/production/protolathe/department/science,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -7973,6 +7976,7 @@
 /obj/item/stack/sheet/glass,
 /obj/item/stack/sheet/glass,
 /obj/item/stack/sheet/mineral/copper/twenty,
+/obj/machinery/rnd/production/protolathe/department/science,
 /turf/open/floor/plasteel,
 /area/science)
 "Nz" = (
@@ -8480,7 +8484,7 @@
 "PV" = (
 /obj/machinery/lazylift_button,
 /turf/closed/wall/r_wall,
-/area/shuttle/turbolift/primary)
+/area/shuttle/turbolift/secondary)
 "PW" = (
 /obj/structure/altar_of_gods,
 /turf/open/floor/plasteel/chapel,
@@ -9210,7 +9214,7 @@
 "TP" = (
 /obj/structure/lattice,
 /turf/closed/wall/r_wall,
-/area/shuttle/turbolift/primary)
+/area/shuttle/turbolift/secondary)
 "TQ" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -50488,7 +50492,7 @@ Od
 al
 JS
 Od
-CP
+zi
 CP
 CP
 GZ
