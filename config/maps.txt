@@ -58,7 +58,6 @@ map shrike
 endmap
 
 map snake
-	default
 	maxplayers 30
 	votable
 endmap
@@ -70,6 +69,7 @@ map vonneumann
 endmap
 
 map thresher
+	default
 	maxplayers 30
 	votable
 endmap

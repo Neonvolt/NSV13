@@ -3102,10 +3102,10 @@
 /turf/open/floor/engine,
 /area/engine/stormdrive)
 "qF" = (
-/obj/structure/closet/secure_closet/atmospherics,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
 	},
+/obj/structure/table/reinforced,
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
 "qG" = (
@@ -3208,22 +3208,6 @@
 	},
 /turf/open/floor/engine/o2,
 /area/engine/atmos)
-"rg" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/structure/lattice/catwalk/over/ship,
-/turf/open/floor/plating,
-/area/hallway/primary/central)
 "ri" = (
 /obj/structure/lattice/catwalk,
 /turf/open/space/basic,
@@ -4864,6 +4848,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-8"
 	},
+/obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/engine/engine_smes)
 "yp" = (
@@ -5120,6 +5105,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 9
 	},
+/obj/effect/landmark/latejoin,
 /turf/open/floor/plating,
 /area/crew_quarters/cryopods)
 "zN" = (
@@ -6974,12 +6960,6 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/medical/medbay/central)
-"IA" = (
-/obj/structure/stairs{
-	dir = 1
-	},
-/turf/open/floor/plasteel/dark,
-/area/hallway/primary/aft)
 "IB" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -7084,12 +7064,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/solar_control{
-	dir = 8
-	},
+/obj/structure/closet/secure_closet/atmospherics,
 /turf/open/floor/plasteel/dark,
 /area/engine/atmos)
 "IZ" = (
@@ -7355,7 +7330,7 @@
 	req_one_access_txt = "69";
 	dir = 8
 	},
-/turf/open/space/basic,
+/turf/open/floor/engine,
 /area/nsv/weapons/fore)
 "Ks" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -7391,6 +7366,7 @@
 /area/science/robotics/lab)
 "Kz" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/obj/effect/landmark/latejoin,
 /turf/open/floor/plating,
 /area/crew_quarters/cryopods)
 "KE" = (
@@ -9881,6 +9857,7 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
+/obj/effect/landmark/latejoin,
 /turf/open/floor/plating,
 /area/crew_quarters/cryopods)
 "Xi" = (
@@ -10118,6 +10095,7 @@
 /area/nsv/engine/dcc)
 "YG" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/effect/landmark/latejoin,
 /turf/open/floor/plating,
 /area/crew_quarters/cryopods)
 "YH" = (
@@ -36860,7 +36838,7 @@ ha
 ha
 ha
 ha
-IA
+Ok
 Ok
 YH
 BZ
@@ -44057,10 +44035,10 @@ qn
 sM
 cz
 jR
-sM
-Wq
-AA
-si
+tP
+OY
+OH
+AU
 Ky
 Ky
 Ky
@@ -44572,9 +44550,9 @@ sM
 jR
 jR
 qW
-OY
-rg
-AU
+Wq
+AA
+si
 Ky
 ES
 cd
