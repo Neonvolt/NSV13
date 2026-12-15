@@ -279,6 +279,10 @@
 /obj/machinery/camera/autoname,
 /turf/open/floor/plasteel,
 /area/security/brig)
+"bj" = (
+/obj/effect/landmark/start/munitions_tech,
+/turf/open/floor/engine/light,
+/area/nsv/weapons/fore)
 "bk" = (
 /obj/machinery/light{
 	dir = 8
@@ -2085,6 +2089,10 @@
 /obj/machinery/airalarm/directional/west,
 /turf/open/floor/plasteel,
 /area/hallway/secondary/exit)
+"hw" = (
+/obj/item/powder_bag,
+/turf/open/floor/engine/light,
+/area/nsv/weapons/fore)
 "hx" = (
 /obj/machinery/gravity_generator/main/station,
 /turf/open/floor/plasteel/dark,
@@ -3647,17 +3655,14 @@
 /obj/machinery/deck_turret/powder_gate/autoloader{
 	dir = 8
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "no" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
 /obj/effect/turf_decal/tile/ship/orange,
-/obj/machinery/deck_turret/powder_gate/autoloader{
-	dir = 8
-	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "np" = (
 /obj/structure/cable{
@@ -3879,8 +3884,10 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/machinery/computer/deckgun/autoloader,
-/turf/open/floor/engine,
+/obj/machinery/deck_turret/powder_gate/autoloader{
+	dir = 8
+	},
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "nV" = (
 /obj/structure/sign/ship/nosmoking,
@@ -4541,7 +4548,8 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
-/turf/open/floor/engine,
+/obj/item/powder_bag,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "qB" = (
 /obj/structure/disposalpipe/segment{
@@ -6875,7 +6883,7 @@
 /obj/machinery/deck_turret/payload_gate/autoloader{
 	dir = 1
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "yP" = (
 /obj/structure/ladder,
@@ -7878,7 +7886,7 @@
 /obj/effect/turf_decal/tile/ship/orange{
 	dir = 8
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "BZ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -8270,8 +8278,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/item/powder_bag,
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "Dk" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
@@ -8798,7 +8805,7 @@
 /area/engine/atmos)
 "Ff" = (
 /obj/item/ship_weapon/ammunition/naval_artillery,
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "Fh" = (
 /obj/machinery/atmospherics/pipe/layer_manifold{
@@ -9620,7 +9627,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "HW" = (
 /obj/structure/table/reinforced,
@@ -10421,7 +10428,7 @@
 /area/lawoffice)
 "KG" = (
 /obj/structure/marker_beacon,
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "KH" = (
 /obj/machinery/power/apc/auto_name/east,
@@ -10593,7 +10600,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "Lq" = (
 /obj/machinery/camera/autoname,
@@ -11259,10 +11266,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/ship/orange,
-/obj/machinery/deck_turret/powder_gate/autoloader{
-	dir = 8
-	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "Nq" = (
 /turf/open/floor/plasteel/dark/side{
@@ -11707,7 +11711,7 @@
 /area/security/brig)
 "OM" = (
 /obj/machinery/deck_turret/core,
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "ON" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -11792,8 +11796,8 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/computer/ship/tactical,
-/turf/open/floor/engine,
+/obj/machinery/computer/deckgun/autoloader,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "OV" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
@@ -11950,7 +11954,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "Pu" = (
 /obj/structure/cable/yellow{
@@ -12307,8 +12311,10 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/effect/landmark/start/munitions_tech,
-/turf/open/floor/engine,
+/obj/machinery/deck_turret/powder_gate/autoloader{
+	dir = 8
+	},
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "QC" = (
 /obj/machinery/atmospherics/pipe/simple/purple/visible{
@@ -13441,7 +13447,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
 	},
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "UK" = (
 /obj/machinery/power/apc/auto_name/west,
@@ -13851,7 +13857,7 @@
 /area/medical/chemistry)
 "VK" = (
 /obj/effect/turf_decal/stripes/line,
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "VL" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
@@ -13902,6 +13908,10 @@
 	},
 /turf/open/floor/plasteel/white,
 /area/science/lab)
+"VU" = (
+/obj/machinery/computer/ship/tactical,
+/turf/open/floor/engine/light,
+/area/nsv/weapons/fore)
 "VW" = (
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 4
@@ -14557,8 +14567,7 @@
 /turf/open/floor/carpet/royalblue,
 /area/crew_quarters/heads/captain)
 "Yy" = (
-/obj/item/powder_bag,
-/turf/open/floor/engine,
+/turf/open/floor/engine/light,
 /area/nsv/weapons/fore)
 "Yz" = (
 /obj/machinery/door/airlock/ship/glass{
@@ -66766,9 +66775,9 @@ fJ
 ko
 SP
 Pt
-SP
+Yy
 KG
-lp
+Dj
 VK
 SP
 fJ
@@ -67536,11 +67545,11 @@ oe
 jb
 AX
 SP
-SP
+Yy
 BY
 OM
 nU
-SP
+hw
 SP
 io
 jb
@@ -67797,7 +67806,7 @@ Ff
 yO
 OU
 Qz
-SP
+hw
 SP
 gK
 jb
@@ -68050,11 +68059,11 @@ oe
 jb
 jb
 jb
-SP
+Yy
 HS
-SP
+VU
 UJ
-SP
+bj
 jb
 jb
 jb

@@ -69,6 +69,11 @@ map vonneumann
 	votable
 endmap
 
+map thresher
+	maxplayers 30
+	votable
+endmap
+
 #--------------
 # EVENT MAPS
 #--------------

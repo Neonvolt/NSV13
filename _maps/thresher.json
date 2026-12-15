@@ -1,0 +1,31 @@
+{
+	"map_name": "NSV Thresher",
+	"map_link": "thresher",
+    "map_path": "map_files/Thresher",
+    "map_file": ["Thresher2.dmm", "Thresher1.dmm"],
+	"traits": [{"Up": 1, "Linkage": "Self"}, {"Down": -1, "Linkage": "Self"}],
+	"space_ruin_levels": -1,
+	"space_empty_levels": 0,
+	"shuttles": {
+		"cargo": "cargo_box",
+        "emergency": "emergency_goon",
+		"ferry": "ferry_kilo"
+	},
+    "mine_disable": 1,
+	"ship_type": "/obj/structure/overmap/nanotrasen/patrol_cruiser/starter",
+	"starmap_path": "config/starmap/starmap.json",
+
+    "map_description": "EDIT ME.",
+    "manufacturer": "EDIT ME.",
+	"mapper": "Neonvolt",
+    "commission_date": "Jan 13, 2267",
+    "strengths": ["Easy to navigate", "Heavily armored", "Simple weaponory"],
+    "weaknesses": ["Long hull", "Below-average firepower"],
+	"equipment": [
+		"2 M4-15 'Hood' deck turrets",
+		"3 NT-BSG gauss turrets",
+		"2 M4-B torpedo tube",
+		"2 light fighters",
+		"1 class IV nuclear storm drive"
+	]
+}

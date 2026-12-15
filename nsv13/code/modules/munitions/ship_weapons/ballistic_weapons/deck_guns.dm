@@ -852,6 +852,13 @@
 	name = "powder loading gate mk 2"
 	desc = "One of three gates which pack a shell with powder as they enter the gun core. This one has experimental autloading mechanism known to its low reliability."
 	pack_sound = 'nsv13/sound/effects/ship/autoloader_powder_pack.wav'
+	icon_state = "powdergate_autoloader"
+
+/obj/machinery/deck_turret/powder_gate/autoloader/Initialize(mapload)
+	. = ..()
+	var/mutable_appearance/arm = mutable_appearance(icon, "powdergate_autoloader_arm", layer = BELOW_OBJ_LAYER)
+	arm.pixel_y = -32 // если рука торчит вверх на соседний тайл
+	add_overlay(arm)
 
 /obj/machinery/deck_turret/powder_gate/autoloader/proc/pickup()
 	if(bag)
@@ -885,7 +892,6 @@
 	bag = target_bag
 	bag.forceMove(src)
 	icon_state = "[initial(icon_state)]_loaded"
-
 	loading = FALSE
 	return TRUE
 

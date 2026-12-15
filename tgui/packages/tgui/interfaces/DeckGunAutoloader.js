@@ -7,6 +7,7 @@ import { Window } from '../layouts';
 
 export const DeckGunAutoloader = (props, context) => {
   const { act, data } = useBackend(context);
+  const [autoPack, setAutoPack] = useLocalState(context, 'autoPack', false);
   return (
     <Window
       resizable
@@ -19,7 +20,15 @@ export const DeckGunAutoloader = (props, context) => {
             {data.loaded}
           </Section>
           {!!data.parts && (
-            <Section title="Shell powder content (dT):">
+            <Section
+              title="Shell powder content (dT):"
+              buttons={
+                <Button.Checkbox
+                  checked={autoPack}
+                  content="Auto-pack"
+                  onClick={() => setAutoPack(!autoPack)}
+                />
+              }>
               {Object.keys(data.parts).map(key => {
                 let value = data.parts[key];
                 return (
@@ -33,7 +42,14 @@ export const DeckGunAutoloader = (props, context) => {
                     <Button
                       content="Feed to loader"
                       icon="download"
-                      onClick={() => act('pickup_powder', { target: value.id })}
+                      onClick={() => {
+                        act('pickup_powder', { target: value.id });
+                        if (autoPack && data.loaded !== "Nothing") {
+                          setTimeout(() => {
+                            act('load_powder', { target: value.id });
+                          }, 4000);
+                        }
+                      }}
                     />
                     <br />
                   </Fragment>
