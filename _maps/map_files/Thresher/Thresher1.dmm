@@ -69,6 +69,9 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/door/airlock/ship/medical/glass{
+	req_one_access_txt = "5"
+	},
 /turf/open/floor/monotile/light,
 /area/medical/nsv/trauma)
 "aB" = (
@@ -896,14 +899,17 @@
 /turf/open/floor/plasteel,
 /area/security/main)
 "gQ" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
+/obj/structure/cable{
+	icon_state = "2-4"
 	},
 /turf/open/floor/plating,
-/area/hallway/upper/primary/fore)
+/area/maintenance/department/engine/atmos)
 "gV" = (
 /obj/effect/turf_decal/tile/purple/tile_side{
 	dir = 4
@@ -1081,6 +1087,15 @@
 /obj/structure/table/optable,
 /turf/open/floor/plating,
 /area/medical/morgue)
+"ii" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/binary/dp_vent_pump/layer2{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/hallway/upper/primary/fore)
 "ij" = (
 /obj/machinery/conveyor{
 	dir = 1;
@@ -2032,6 +2047,11 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
+/obj/machinery/door/airlock/ship/medical/glass{
+	name = "Chemical Factory";
+	req_one_access_txt = "33";
+	dir = 8
+	},
 /turf/open/floor/monotile/light,
 /area/medical/nsv/plumbing)
 "pN" = (
@@ -2257,12 +2277,6 @@
 /turf/open/floor/plasteel,
 /area/quartermaster/storage)
 "rt" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
 /obj/machinery/door/airlock/ship/external/glass{
 	req_one_access_txt = "13;69";
 	dir = 4
@@ -2270,12 +2284,24 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/layer_manifold{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
 /area/hallway/upper/primary/fore)
 "rx" = (
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plasteel,
 /area/quartermaster/office)
+"rz" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/hallway/upper/primary/fore)
 "rK" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 6
@@ -2385,10 +2411,6 @@
 /turf/open/floor/plasteel/dark,
 /area/nsv/hanger/notkmcstupidhanger/pilot)
 "sr" = (
-/obj/machinery/door/airlock/ship/security/glass{
-	name = "Evidence lockup";
-	req_one_access_txt = "3"
-	},
 /obj/machinery/door/firedoor/border_only/directional/east,
 /obj/machinery/door/firedoor/border_only/directional/west,
 /turf/open/floor/plasteel/dark,
@@ -3062,10 +3084,10 @@
 /turf/open/floor/plating,
 /area/hallway/upper/primary/fore)
 "xE" = (
-/obj/effect/spawner/lootdrop/crate_spawner,
 /obj/structure/cable{
 	icon_state = "8-32"
 	},
+/obj/effect/spawner/lootdrop/crate_spawner,
 /turf/open/floor/plating,
 /area/maintenance/disposal)
 "xJ" = (
@@ -3124,6 +3146,9 @@
 "yh" = (
 /obj/machinery/firealarm{
 	pixel_y = 24
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/open/floor/plating,
 /area/maintenance/department/engine/atmos)
@@ -3764,6 +3789,13 @@
 /obj/structure/closet/radiation,
 /turf/open/floor/plating,
 /area/engine/gravity_generator)
+"Dq" = (
+/obj/machinery/light/runway/delay2,
+/obj/structure/hull_plate/end{
+	dir = 10
+	},
+/turf/open/space/basic,
+/area/space/nearstation)
 "Dx" = (
 /obj/structure/rack,
 /obj/item/clothing/suit/armor/riot,
@@ -3809,9 +3841,23 @@
 /turf/open/floor/plasteel/dark,
 /area/engine/break_room)
 "DR" = (
-/obj/machinery/lazylift_button,
-/turf/closed/wall/r_wall,
-/area/shuttle/turbolift/secondary)
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/door/airlock/ship/public/glass{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/hallway/upper/primary/fore)
 "DT" = (
 /obj/machinery/computer/bounty{
 	dir = 4
@@ -3876,6 +3922,15 @@
 /obj/structure/table/reinforced,
 /turf/open/floor/plasteel,
 /area/security/main)
+"Eh" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/door/airlock/ship/public/glass{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/hallway/upper/primary/fore)
 "Ei" = (
 /obj/machinery/conveyor{
 	dir = 4;
@@ -3938,6 +3993,13 @@
 /obj/structure/window/reinforced/spawner/west,
 /turf/open/floor/plasteel/ridged/steel,
 /area/storage/eva)
+"ES" = (
+/obj/machinery/door/airlock/ship/medical/glass{
+	req_one_access_txt = "5";
+	dir = 1
+	},
+/turf/open/floor/monotile/light,
+/area/medical/nsv/trauma)
 "EV" = (
 /obj/structure/hull_plate/end{
 	dir = 4
@@ -4137,6 +4199,9 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
 /area/hallway/upper/primary/fore)
 "GE" = (
@@ -4175,8 +4240,9 @@
 /turf/open/floor/plasteel/dark,
 /area/engine/break_room)
 "GJ" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 9
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
 	},
 /turf/open/floor/plating,
 /area/hallway/upper/primary/fore)
@@ -4264,15 +4330,15 @@
 /turf/open/floor/plating,
 /area/maintenance/disposal)
 "Hl" = (
-/obj/machinery/door/airlock/ship/external/glass{
-	req_one_access_txt = "13;69";
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 4
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/ship/external/glass{
+	req_one_access_txt = "13;69";
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/nsv/hanger/notkmcstupidhanger/pilot)
@@ -5518,9 +5584,11 @@
 /turf/open/floor/circuit/airless,
 /area/tcommsat/server)
 "Qy" = (
-/obj/machinery/lazylift_button,
+/obj/machinery/lazylift_button{
+	pixel_x = -29
+	},
 /turf/closed/wall/r_wall,
-/area/quartermaster/storage)
+/area/shuttle/turbolift/secondary)
 "QC" = (
 /obj/machinery/airalarm/directional/east,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
@@ -5850,6 +5918,9 @@
 /area/ai_monitored/turret_protected/ai)
 "TB" = (
 /obj/machinery/power/apc/auto_name/north,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
 /turf/open/floor/plating,
 /area/maintenance/department/engine/atmos)
 "TD" = (
@@ -6279,6 +6350,11 @@
 /turf/open/floor/plasteel/dark,
 /area/science/xenobiology)
 "WI" = (
+/obj/machinery/door/airlock/ship/medical/glass{
+	name = "Chemical Factory";
+	req_one_access_txt = "33";
+	dir = 4
+	},
 /turf/open/floor/monotile/light,
 /area/medical/nsv/plumbing)
 "WM" = (
@@ -6453,10 +6529,10 @@
 /turf/open/floor/plasteel/dark,
 /area/tcommsat/computer)
 "Yh" = (
-/obj/structure/hull_plate/end{
-	dir = 4
-	},
 /obj/machinery/light/runway/delay5,
+/obj/structure/hull_plate/end{
+	dir = 6
+	},
 /turf/open/space/basic,
 /area/space/nearstation)
 "Yj" = (
@@ -6602,6 +6678,15 @@
 /obj/structure/table,
 /turf/open/floor/plasteel,
 /area/quartermaster/qm)
+"Zm" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/turf/open/floor/plasteel,
+/area/hallway/upper/primary/fore)
 "Zp" = (
 /obj/structure/extinguisher_cabinet/east,
 /turf/open/floor/monotile/dark,
@@ -33819,7 +33904,7 @@ oI
 le
 ZJ
 qz
-qz
+gQ
 Gy
 mJ
 nE
@@ -43588,7 +43673,7 @@ Yd
 iH
 iH
 iH
-nS
+ES
 cy
 nS
 zr
@@ -47951,8 +48036,8 @@ fk
 cP
 ee
 Af
-xe
-CE
+Eh
+DR
 ZO
 TF
 TF
@@ -51311,8 +51396,8 @@ tV
 Lc
 Lc
 Lc
-tV
-cH
+Dq
+zQ
 zQ
 zQ
 zQ
@@ -51569,7 +51654,7 @@ wr
 wr
 wr
 wr
-LF
+cH
 zQ
 zQ
 zQ
@@ -52597,7 +52682,7 @@ wr
 qc
 wr
 wr
-LF
+wu
 zQ
 zQ
 zQ
@@ -52854,7 +52939,7 @@ wr
 qc
 wr
 Yh
-wu
+zQ
 zQ
 zQ
 zQ
@@ -53107,7 +53192,7 @@ XN
 XN
 wr
 wr
-wr
+cz
 cz
 wu
 zQ
@@ -53363,8 +53448,8 @@ Rc
 XN
 XN
 wr
-cz
 wu
+MW
 zQ
 zQ
 zQ
@@ -54891,7 +54976,7 @@ DU
 vx
 lc
 NW
-gQ
+bc
 WB
 Rc
 Rc
@@ -55405,7 +55490,7 @@ DU
 vx
 lc
 fd
-FT
+rz
 XN
 Lk
 Rc
@@ -55662,7 +55747,7 @@ kJ
 vx
 lc
 jP
-Oz
+Zm
 XN
 Rc
 Rc
@@ -56166,17 +56251,17 @@ zQ
 zQ
 yd
 lc
-Qy
+lc
 DU
 DU
 DU
-Lp
+DU
 vx
 DU
 vx
 lc
 wS
-FT
+rz
 XN
 Rc
 Rc
@@ -56423,7 +56508,7 @@ zQ
 zQ
 yd
 Qp
-Qp
+Qy
 vE
 jK
 jK
@@ -56433,7 +56518,7 @@ DU
 zG
 lc
 bC
-FT
+ii
 XN
 XN
 XN
@@ -56686,7 +56771,7 @@ Oc
 qG
 Qp
 zG
-DU
+Lp
 lc
 lc
 nG
@@ -56941,7 +57026,7 @@ Oc
 Oc
 lG
 Oc
-DR
+Qp
 lc
 lc
 lc

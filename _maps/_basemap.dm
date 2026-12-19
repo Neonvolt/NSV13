@@ -43,6 +43,10 @@
 		#include "map_files\Snake\snake_lower.dmm"
 		#include "map_files\Snake\snake_upper.dmm"
 
+		//Thresher
+		#include "map_files\Thresher\Thresher1.dmm"
+		#include "map_files\Thresher\Thresher2.dmm"
+
 		#ifdef CIBUILDING
 			#include "templates.dm"
 		#endif

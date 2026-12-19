@@ -12,7 +12,7 @@
 		"ferry": "ferry_kilo"
 	},
     "mine_disable": 1,
-	"ship_type": "/obj/structure/overmap/nanotrasen/patrol_cruiser/starter",
+	"ship_type": "/obj/structure/overmap/nanotrasen/patrol_cruiser/starter/thresher",
 	"starmap_path": "config/starmap/starmap.json",
 
     "map_description": "EDIT ME.",

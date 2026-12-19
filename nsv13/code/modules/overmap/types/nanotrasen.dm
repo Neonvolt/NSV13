@@ -226,6 +226,16 @@ Technically zero are needed, but those manually set are immune to deletion from 
 	new /datum/overmap_ship_weapon/pdc_mount(src, FALSE)
 	new /datum/overmap_ship_weapon/gauss(src)
 
+/obj/structure/overmap/nanotrasen/patrol_cruiser/starter/thresher
+	obj_integrity = 1200
+	max_integrity = 1200
+	armor = list("overmap_light" = 95, "overmap_medium" = 50, "overmap_heavy" = 25)
+
+/obj/structure/overmap/nanotrasen/patrol_cruiser/starter/thresher/apply_weapons()
+	new /datum/overmap_ship_weapon/mac(src, FALSE)
+	new /datum/overmap_ship_weapon/flak(src, FALSE)
+	new /datum/overmap_ship_weapon/gauss(src)
+
 /obj/structure/overmap/nanotrasen/heavy_cruiser/starter //Currently assigned to Hammerhead
 	icon = 'nsv13/icons/overmap/new/nanotrasen/heavy_cruiser.dmi'
 	icon_state = "heavy_cruiser"

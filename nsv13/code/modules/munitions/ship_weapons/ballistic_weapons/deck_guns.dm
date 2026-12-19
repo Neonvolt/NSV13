@@ -152,14 +152,11 @@
 	icon_screen = "screen_guncontrol"
 	circuit = /obj/item/circuitboard/computer/deckgun
 	var/obj/machinery/deck_turret/core/core
-
-/obj/machinery/computer/deckgun/autoloader
-	name = "Deck Gun (mk2 autoloader) Control Console"
-	circuit = /obj/item/circuitboard/computer/deckgun/autoloader
+	var/link_range = 1
 
 /obj/machinery/computer/deckgun/Initialize(mapload, obj/item/circuitboard/C)
 	. = ..()
-	for(var/obj/machinery/deck_turret/core/maybe_core in orange(1, src))
+	for(var/obj/machinery/deck_turret/core/maybe_core in orange(link_range, src))
 		if(maybe_core.computer)
 			continue
 		if(!maybe_core.anchored)
@@ -895,8 +892,6 @@
 	loading = FALSE
 	return TRUE
 
-
-
 /obj/machinery/deck_turret/payload_gate/autoloader
 	name = "payload loading gate mk 2"
 	desc = "A chamber for loading a gun shell to be packed with gunpowder. This one has an experimental autoloading mechanism of questionable reliability."
@@ -940,3 +935,8 @@
 
 	loading = FALSE
 	return TRUE
+
+/obj/machinery/computer/deckgun/autoloader
+	name = "Deck Gun (mk2 autoloader) Control Console"
+	circuit = /obj/item/circuitboard/computer/deckgun/autoloader
+	link_range = 3
