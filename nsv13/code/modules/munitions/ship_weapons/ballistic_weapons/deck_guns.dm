@@ -152,11 +152,10 @@
 	icon_screen = "screen_guncontrol"
 	circuit = /obj/item/circuitboard/computer/deckgun
 	var/obj/machinery/deck_turret/core/core
-	var/link_range = 1
 
 /obj/machinery/computer/deckgun/Initialize(mapload, obj/item/circuitboard/C)
 	. = ..()
-	for(var/obj/machinery/deck_turret/core/maybe_core in orange(link_range, src))
+	for(var/obj/machinery/deck_turret/core/maybe_core in orange(1, src))
 		if(maybe_core.computer)
 			continue
 		if(!maybe_core.anchored)
@@ -854,7 +853,7 @@
 /obj/machinery/deck_turret/powder_gate/autoloader/Initialize(mapload)
 	. = ..()
 	var/mutable_appearance/arm = mutable_appearance(icon, "powdergate_autoloader_arm", layer = BELOW_OBJ_LAYER)
-	arm.pixel_y = -32 // если рука торчит вверх на соседний тайл
+	arm.pixel_y = -32
 	add_overlay(arm)
 
 /obj/machinery/deck_turret/powder_gate/autoloader/proc/pickup()
@@ -895,6 +894,13 @@
 /obj/machinery/deck_turret/payload_gate/autoloader
 	name = "payload loading gate mk 2"
 	desc = "A chamber for loading a gun shell to be packed with gunpowder. This one has an experimental autoloading mechanism of questionable reliability."
+	icon_state = "payloadgate_autoloader"
+
+/obj/machinery/deck_turret/payload_gate/autoloader/Initialize(mapload)
+	. = ..()
+	var/mutable_appearance/arm = mutable_appearance(icon, "payloadgate_autoloader_arm", layer = BELOW_OBJ_LAYER)
+	arm.pixel_y = 32
+	add_overlay(arm)
 
 /obj/machinery/deck_turret/payload_gate/autoloader/proc/pickup()
 	if(shell)
@@ -939,4 +945,3 @@
 /obj/machinery/computer/deckgun/autoloader
 	name = "Deck Gun (mk2 autoloader) Control Console"
 	circuit = /obj/item/circuitboard/computer/deckgun/autoloader
-	link_range = 3
