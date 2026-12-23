@@ -170,7 +170,7 @@
 			circuit.forceMove(loc)
 		else
 			qdel(circuit, force)
-		circuit = null
+		circuit = null`
 	if(core)
 		core.computer = null
 		core = null
@@ -841,19 +841,20 @@
 
 
 /**
- * Autoloader versions of some of the machinery
+ * Autoloader (mk 2) versions of some of the machinery
  */
 
 /obj/machinery/deck_turret/powder_gate/autoloader
-	name = "powder loading gate mk 2"
-	desc = "One of three gates which pack a shell with powder as they enter the gun core. This one has experimental autloading mechanism known to its low reliability."
+	name = "powder loading gate (Mk I autoloader)"
+	desc = "One of three gates which pack a shell with powder as they enter the gun core. This one has an experimental autoloading mechanism known to its low reliability."
 	pack_sound = 'nsv13/sound/effects/ship/autoloader_powder_pack.wav'
 	icon_state = "powdergate_autoloader"
 
 /obj/machinery/deck_turret/powder_gate/autoloader/Initialize(mapload)
 	. = ..()
+	//adding additional sprite on neighbour tile
 	var/mutable_appearance/arm = mutable_appearance(icon, "powdergate_autoloader_arm", layer = BELOW_OBJ_LAYER)
-	arm.pixel_y = -32
+		arm.pixel_y = -32 // TODO: dir = 2 only, needs further work
 	add_overlay(arm)
 
 /obj/machinery/deck_turret/powder_gate/autoloader/proc/pickup()
@@ -892,14 +893,15 @@
 	return TRUE
 
 /obj/machinery/deck_turret/payload_gate/autoloader
-	name = "payload loading gate mk 2"
+	name = "payload loading gate (Mk I autoloader)"
 	desc = "A chamber for loading a gun shell to be packed with gunpowder. This one has an experimental autoloading mechanism of questionable reliability."
 	icon_state = "payloadgate_autoloader"
 
 /obj/machinery/deck_turret/payload_gate/autoloader/Initialize(mapload)
 	. = ..()
+	//adding additional sprite on neighbour tile
 	var/mutable_appearance/arm = mutable_appearance(icon, "payloadgate_autoloader_arm", layer = BELOW_OBJ_LAYER)
-	arm.pixel_y = 32
+	arm.pixel_y = 32 // TODO: dir = 1 only, needs further work
 	add_overlay(arm)
 
 /obj/machinery/deck_turret/payload_gate/autoloader/proc/pickup()
@@ -943,5 +945,29 @@
 	return TRUE
 
 /obj/machinery/computer/deckgun/autoloader
-	name = "Deck Gun (mk2 autoloader) Control Console"
+	name = "deck gun (Mk I autoloader) control console"
 	circuit = /obj/item/circuitboard/computer/deckgun/autoloader
+	var/id = null
+
+/obj/machinery/computer/deckgun/autoloader/proc/link_via_id()
+	if(!id)
+		return
+	for(var/obj/machinery/deck_turret/core/C in GLOB.machines)
+		if(istype(C) && C?.id == id)
+			C.computer = src
+			core = C
+			C.update_parts()
+
+/obj/machinery/computer/deckgun/autoloader/Initialize(mapload, obj/item/circuitboard/C)
+	. = ..()
+	if(id) // allowing you to place gun computers wherever you want, mk2 exclusive epic technologies
+		link_via_id()
+		return
+	for(var/obj/machinery/deck_turret/core/maybe_core in orange(1, src))
+		if(maybe_core.computer)
+			continue
+		if(!maybe_core.anchored)
+			continue
+		core = maybe_core
+		maybe_core.computer = src
+		break
